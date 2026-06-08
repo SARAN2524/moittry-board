@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moittry Meeting Board · June 8, 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#e9eef7; --card:#ffffff; --ink:#22344e; --ink-soft:#5a6e8c; --ink-faint:#8da2bd;
+  --navy:#2a52a0; --navy-deep:#16315e; --navy-soft:#e0e9f8;
+  --navy-grad:linear-gradient(135deg,#1b3a72 0%,#16315e 55%,#122850 100%);
+  --red:#d6404f; --red-soft:#fdecee; --red-deep:#b9303f;
+  --red-grad:linear-gradient(135deg,#e0556a 0%,#d6404f 50%,#b9303f 100%);
+  --green:#1f9d5f; --green-soft:#e2f5ea;
+  --amber:#c98a1d; --amber-soft:#fbf2de;
+  --line:#d7e0ef;
+}
+body{
+  background:var(--bg);
+  background-image:
+    radial-gradient(ellipse 800px 500px at 85% -5%, rgba(42,82,160,.10), transparent 60%),
+    radial-gradient(ellipse 700px 450px at -10% 100%, rgba(214,64,79,.07), transparent 60%),
+    radial-gradient(rgba(42,82,160,.08) 1px, transparent 1.5px);
+  background-size:auto,auto,26px 26px;
+  background-attachment:fixed;
+  font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);min-height:100vh;font-size:16px;line-height:1.65}
+.topbar{background:var(--red-grad);height:6px}
+
+/* ============ HEADER ============ */
+.header{padding:34px 56px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;background:var(--navy-grad);position:relative;overflow:hidden}
+.header::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.5px);background-size:22px 22px;opacity:.5}
+.header::after{content:"";position:absolute;top:-140px;right:-60px;width:420px;height:420px;background:radial-gradient(circle,rgba(214,64,79,.30) 0%,transparent 65%);border-radius:50%}
+.header .glow2{position:absolute;bottom:-180px;left:-100px;width:420px;height:420px;background:radial-gradient(circle,rgba(90,140,220,.25) 0%,transparent 65%);border-radius:50%}
+.header .co{font-family:'Sora',sans-serif;font-size:26px;font-weight:700;color:#fff;letter-spacing:-.3px;position:relative;z-index:1;display:flex;align-items:center;gap:14px}
+.header .co .mark{width:46px;height:46px;border-radius:13px;background:var(--red-grad);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;box-shadow:0 6px 18px rgba(214,64,79,.45)}
+.header .co span.tag{display:block;font-family:'Plus Jakarta Sans';font-size:12.5px;color:#9db4dd;font-weight:500;letter-spacing:2.5px;margin-top:4px}
+.header .meta{text-align:right;font-size:15px;color:#b9c9e8;font-weight:400;line-height:1.6;position:relative;z-index:1}
+.header .meta strong{color:#fff;font-weight:700;font-size:16.5px}
+.header .meta .chip{display:inline-block;margin-top:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#dfe8fa;font-size:12.5px;font-weight:600;letter-spacing:1px;padding:5px 16px;border-radius:20px;backdrop-filter:blur(4px)}
+
+/* ============ TOOLROW ============ */
+.toolrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 56px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.progress{display:flex;align-items:center;gap:14px;font-size:14.5px;font-weight:700;color:var(--navy-deep)}
+.progress .bar{width:180px;height:10px;background:var(--navy-soft);border-radius:10px;overflow:hidden;position:relative}
+.progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#3fc585);border-radius:10px;transition:width .5s cubic-bezier(.6,0,.2,1)}
+.btn{border:none;cursor:pointer;font-family:'Plus Jakarta Sans';font-weight:700;font-size:14.5px;padding:11px 22px;border-radius:12px;transition:.2s;letter-spacing:.2px}
+.btn-share{background:var(--red-grad);color:#fff;box-shadow:0 5px 16px rgba(214,64,79,.35)}
+.btn-share:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(214,64,79,.45)}
+.btn-ghost{background:var(--navy-soft);color:var(--navy)}
+.btn-ghost:hover{background:#d3e0f4}
+
+/* ============ TABS ============ */
+.tabs{display:flex;gap:10px;padding:24px 56px 0;flex-wrap:wrap}
+.tab{background:rgba(255,255,255,.9);border:1.5px solid var(--line);color:var(--ink-soft);padding:12px 22px;border-radius:30px;cursor:pointer;font-size:15px;font-weight:600;transition:.25s;display:flex;align-items:center;gap:10px}
+.tab .n{font-family:'Sora';font-weight:700;color:#fff;font-size:13px;width:26px;height:26px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;transition:.25s}
+.tab .done-dot{display:none;color:var(--green);font-weight:800}
+.tab.discussed .done-dot{display:inline}
+.tab.discussed .n{background:var(--green)}
+.tab:hover{border-color:var(--navy);color:var(--navy);transform:translateY(-2px);box-shadow:0 6px 14px rgba(22,49,94,.12)}
+.tab.active{background:var(--navy-grad);border-color:var(--navy-deep);color:#fff;box-shadow:0 8px 20px rgba(22,49,94,.30)}
+.tab.active .n{background:var(--red)}
+
+/* ============ PANELS ============ */
+.panel{display:none;padding:46px 56px 70px;max-width:1240px;margin:0 auto;animation:fade .3s ease;position:relative}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.panel.active .grid>.card{animation:rise .5s cubic-bezier(.3,.7,.3,1) backwards}
+.panel.active .grid>.card:nth-child(1){animation-delay:.05s}
+.panel.active .grid>.card:nth-child(2){animation-delay:.12s}
+.panel.active .grid>.card:nth-child(3){animation-delay:.19s}
+.panel.active .grid>.card:nth-child(4){animation-delay:.26s}
+.ghost{position:absolute;top:26px;right:40px;font-family:'Sora';font-size:170px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(42,82,160,.13);pointer-events:none;user-select:none;z-index:0}
+.panel>*:not(.ghost){position:relative;z-index:1}
+.panel-tools{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.btn-back{background:var(--card);border:1.5px solid var(--line);color:var(--ink-soft);display:inline-flex;align-items:center;gap:8px}
+.btn-back:hover{border-color:var(--navy);color:var(--navy)}
+.btn-discuss{background:var(--card);border:1.5px solid var(--line);color:var(--ink-soft);display:inline-flex;align-items:center;gap:8px}
+.btn-discuss:hover{border-color:var(--green);color:var(--green)}
+.btn-discuss.on{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.kicker{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--red);font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:34px;height:3px;background:var(--red-grad);border-radius:3px}
+h1{font-family:'Sora',sans-serif;font-size:40px;font-weight:700;line-height:1.2;margin-bottom:14px;letter-spacing:-.8px;color:var(--navy-deep)}
+h1 em{font-style:normal;background:var(--red-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:17px;color:var(--ink-soft);font-weight:400;margin-bottom:38px;max-width:820px;border-left:3px solid var(--navy);padding-left:14px}
+
+/* ============ CARDS ============ */
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 2px 12px rgba(34,52,78,.06);transition:.25s}
+.card:hover{box-shadow:0 8px 24px rgba(34,52,78,.10)}
+.card.accent{border-top:4px solid;border-image:linear-gradient(90deg,var(--red),var(--navy)) 1;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.card h3{font-family:'Sora',sans-serif;font-size:19px;font-weight:600;margin-bottom:14px;color:var(--navy-deep);letter-spacing:-.3px;line-height:1.35}
+.card h3 .n{color:#fff;background:var(--navy);margin-right:10px;font-weight:700;font-size:13px;display:inline-flex;width:28px;height:28px;border-radius:9px;align-items:center;justify-content:center;vertical-align:2px}
+.card p,.card li{font-size:15.5px;color:var(--ink-soft);font-weight:400;line-height:1.7}
+.card ul{padding-left:4px;list-style:none}
+.card li{margin-bottom:10px;padding-left:24px;position:relative}
+.card li::before{content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;border-radius:3px;background:var(--red-grad);transform:rotate(45deg)}
+.agenda-card{cursor:pointer;transition:.25s;position:relative;overflow:hidden;border-left:5px solid var(--navy);background:linear-gradient(135deg,#ffffff 0%,#f4f8ff 100%)}
+.agenda-card .bignum{position:absolute;bottom:-22px;right:6px;font-family:'Sora';font-size:110px;font-weight:800;color:transparent;-webkit-text-stroke:1.5px rgba(42,82,160,.15);line-height:1;pointer-events:none}
+.agenda-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(22,49,94,.18);border-left-color:var(--red)}
+.agenda-card:hover .open-hint{gap:12px;color:var(--red-deep)}
+.agenda-card .badge{display:none;position:absolute;top:18px;right:18px;background:var(--green-soft);color:var(--green);font-size:12.5px;font-weight:700;padding:5px 14px;border-radius:20px;z-index:2}
+.agenda-card.discussed .badge{display:block}
+.agenda-card .open-hint{margin-top:16px;font-size:13.5px;font-weight:800;color:var(--red);display:inline-flex;align-items:center;gap:7px;transition:.25s}
+.kpi{text-align:center;padding:26px 14px;border-bottom:4px solid var(--navy-soft);position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--navy),transparent)}
+.kpi .v{font-family:'Sora',sans-serif;font-size:30px;font-weight:700;color:var(--navy-deep);letter-spacing:-.5px}
+.kpi .v.red{color:var(--red)}
+.kpi .l{font-size:12.5px;color:var(--ink-faint);letter-spacing:1.5px;text-transform:uppercase;margin-top:8px;font-weight:700}
+
+/* ============ TIMELINE ============ */
+.timeline{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 30px 26px;box-shadow:0 2px 12px rgba(34,52,78,.06);position:relative}
+.tl-track{display:flex;gap:5px;height:46px;border-radius:12px;overflow:visible;position:relative}
+.tl-seg{border-radius:10px;position:relative;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:#fff;letter-spacing:.4px;min-width:0}
+.tl-seg small{position:absolute;top:54px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11.5px;font-weight:600;color:var(--ink-faint);letter-spacing:.3px}
+.tl-seg.s-done{background:linear-gradient(135deg,#28b16d,#1f9d5f)}
+.tl-seg.s-delay{background:var(--red-grad)}
+.tl-seg.s-pend{background:linear-gradient(135deg,#7fa3df,#5d87cc)}
+.tl-seg.s-pend.dim{background:linear-gradient(135deg,#aec4e8,#92aedb)}
+.tl-stack{display:flex;flex-direction:column;gap:5px;min-width:0}
+.tl-stack .tl-seg{flex:1;font-size:11.5px;border-radius:8px}
+.tl-stack .tag-par{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:1px;color:var(--navy);white-space:nowrap}
+.tl-today{position:absolute;top:-22px;bottom:-8px;left:63%;width:2.5px;background:var(--navy-deep);z-index:3}
+.tl-today::before{content:"TODAY · 8 JUN";position:absolute;top:-4px;left:50%;transform:translate(-50%,-100%);background:var(--navy-deep);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:1px;padding:4px 12px;border-radius:14px;white-space:nowrap}
+.tl-today::after{content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:10px;height:10px;background:var(--navy-deep);border-radius:50%}
+.tl-legend{display:flex;gap:22px;margin-top:54px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--ink-soft)}
+.tl-legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:7px;vertical-align:-1px}
+
+/* ============ TIER STAIRCASE ============ */
+.tiers{display:flex;align-items:flex-end;gap:22px;padding:10px 6px 0}
+.tier{flex:1;text-align:center}
+.tier .bar{border-radius:14px 14px 6px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:.3s;position:relative}
+.tier:hover .bar{transform:translateY(-4px)}
+.tier .rate{font-family:'Sora';font-size:26px;font-weight:800}
+.tier .on{font-size:11.5px;font-weight:700;opacity:.85;letter-spacing:.5px}
+.tier .bar.b1{height:88px;background:linear-gradient(160deg,#7fa3df,#5d87cc)}
+.tier .bar.b2{height:118px;background:linear-gradient(160deg,#4a72b8,#2a52a0)}
+.tier .bar.b3{height:150px;background:var(--red-grad);box-shadow:0 10px 24px rgba(214,64,79,.35)}
+.tier .cap{margin-top:12px;font-size:13.5px;font-weight:700;color:var(--navy-deep)}
+.tier .vol{font-size:12.5px;color:var(--ink-faint);font-weight:600;margin-top:2px}
+.tier .star{position:absolute;top:-14px;right:-10px;background:var(--amber);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.5px;padding:4px 12px;border-radius:14px;box-shadow:0 4px 10px rgba(201,138,29,.4)}
+
+/* ============ DATA CHIPS ============ */
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.chip-item{display:flex;align-items:center;gap:12px;background:#f5f8fd;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600;color:var(--ink)}
+.chip-item b{font-family:'Sora';flex:0 0 26px;height:26px;border-radius:8px;background:var(--navy);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.chip-item span{font-weight:400;color:var(--ink-soft);font-size:12.5px;display:block}
+
+/* ============ TABLES ============ */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;padding:12px 14px;color:var(--navy);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:12px;border-bottom:2px solid var(--navy-soft);background:#f5f8fd}
+td{padding:13px 14px;color:var(--ink-soft);font-weight:400;border-bottom:1px solid var(--line)}
+tr:hover td{background:#fafcff}
+td strong{color:var(--ink);font-weight:700}
+.pill{display:inline-block;padding:4px 14px;border-radius:20px;font-size:12.5px;font-weight:700;letter-spacing:.3px}
+.pill.done{background:var(--green-soft);color:var(--green)}
+.pill.delay{background:var(--red-soft);color:var(--red)}
+.pill.pend{background:var(--navy-soft);color:var(--navy)}
+.pill.track{background:var(--amber-soft);color:var(--amber)}
+
+/* ============ SECTIONS / MISC ============ */
+.sec{margin-top:42px}
+.sec-label{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--navy);margin-bottom:18px;font-weight:800;display:flex;align-items:center;gap:12px}
+.sec-label::before{content:"";width:18px;height:18px;border-radius:6px;background:var(--red-grad);flex:none;transform:rotate(45deg);scale:.62}
+.note{font-size:13.5px;color:var(--ink-faint);font-weight:400;margin-top:12px;font-style:italic}
+.bigfig{font-family:'Sora',sans-serif;font-size:38px;font-weight:700;color:var(--red);letter-spacing:-1px}
+.disc{background:linear-gradient(135deg,#fdecee 0%,#fbf0f4 60%,#eef3fc 100%);border:1.5px solid rgba(214,64,79,.30);border-radius:16px;padding:22px 26px;margin-top:30px;position:relative;overflow:hidden}
+.disc::before{content:"✦";position:absolute;right:18px;top:10px;font-size:42px;color:rgba(214,64,79,.15)}
+.disc b{color:var(--red);font-weight:800;font-size:13.5px;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:8px}
+.disc p{font-size:15.5px;color:var(--ink);font-weight:400;line-height:1.7}
+.notes-box{margin-top:26px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:24px 26px}
+.notes-box label{display:flex;align-items:center;gap:10px;font-size:13.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);font-weight:800;margin-bottom:12px}
+.notes-box textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font-family:'Plus Jakarta Sans';font-size:15.5px;color:var(--ink);line-height:1.7;resize:vertical;background:#fafcff}
+.notes-box textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(42,82,160,.12)}
+.notes-box .hint{font-size:12.5px;color:var(--ink-faint);margin-top:8px}
+.footer{padding:24px 56px;display:flex;justify-content:space-between;font-size:13.5px;color:#9db4dd;font-weight:400;background:var(--navy-grad);border-top:4px solid var(--red)}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy-deep);color:#fff;padding:14px 28px;border-radius:14px;font-size:14.5px;font-weight:600;opacity:0;transition:.3s;z-index:99;box-shadow:0 8px 24px rgba(22,49,94,.35)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}.header,.tabs,.panel,.toolrow,.footer{padding-left:22px;padding-right:22px}h1{font-size:31px}.ghost{font-size:100px;right:14px}.chips{grid-template-columns:1fr}.tl-seg small{display:none}}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .tab,.toolrow,.btn,.panel-tools,.ghost,.toast{display:none!important}
+  body{background:#fff!important}
+  .header,.footer{background:var(--navy-deep)!important}
+  .panel{display:block!important;page-break-after:always;max-width:none;padding:30px 40px}
+  .panel:last-of-type{page-break-after:auto}
+  .panel.active .grid>.card,.card{animation:none!important;opacity:1!important;transform:none!important}
+  .card,.timeline{box-shadow:none;break-inside:avoid}
+  .sec,.grid{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="header">
+  <div class="glow2"></div>
+  <div class="co"><div class="mark">C</div><div>CTP Global Trading<span class="tag">BEVERAGE · FMCG · EXPORT</span></div></div>
+  <div class="meta"><strong>Partnership Review &amp; Forward Plan</strong><br>Moittry Infinity SDN BHD<div><span class="chip">MEETING BOARD · JUNE 8, 2026</span></div></div>
+</div>
+
+<div class="toolrow">
+  <div class="progress">Discussed <span id="progTxt">0 / 4</span><div class="bar"><i id="progBar"></i></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-ghost" onclick="window.print()">Print / PDF</button>
+    <button class="btn btn-share" onclick="exportShare()">⬇ Export to Share with Customer</button>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-p="0">Agenda</div>
+  <div class="tab" data-p="1" data-t="1"><span class="n">01</span> NPD Timeline <span class="done-dot">✓</span></div>
+  <div class="tab" data-p="2" data-t="2"><span class="n">02</span> Online Marketing <span class="done-dot">✓</span></div>
+  <div class="tab" data-p="3" data-t="3"><span class="n">03</span> Support Plan Q3 <span class="done-dot">✓</span></div>
+  <div class="tab" data-p="4" data-t="4"><span class="n">04</span> Supply Planning <span class="done-dot">✓</span></div>
+</div>
+
+<!-- ===================== PANEL 0 · AGENDA ===================== -->
+<div class="panel active" id="p0">
+  <div class="kicker">Meeting Agenda</div>
+  <h1>Partnership <em>Review</em> &amp; Forward Plan</h1>
+  <div class="sub">Prepared for <strong style="color:var(--red)">Moittry Infinity SDN BHD</strong> — exclusive distributor of Deedo Juice, Malaysia</div>
+  <div class="grid g2">
+    <div class="card accent agenda-card" data-t="1" onclick="go(1)">
+      <div class="bignum">01</div>
+      <div class="badge">✓ Discussed</div>
+      <h3>NPD Timeline Update</h3>
+      <p>Latest development status — Deedo Tropical Mixed Fruit. Phase progress, delay recovery, and estimated shipment to Malaysia.</p>
+      <div class="open-hint">Open topic <span>→</span></div>
+    </div>
+    <div class="card accent agenda-card" data-t="2" onclick="go(2)">
+      <div class="bignum">02</div>
+      <div class="badge">✓ Discussed</div>
+      <h3>Online Marketing</h3>
+      <p>Direction briefing &amp; scheduling with the marketing agency. Channels, content direction, and campaign timing.</p>
+      <div class="open-hint">Open topic <span>→</span></div>
+    </div>
+    <div class="card accent agenda-card" data-t="3" onclick="go(3)">
+      <div class="bignum">03</div>
+      <div class="badge">✓ Discussed</div>
+      <h3>Moittry Support Plan</h3>
+      <p>Q3 activation &amp; support roadmap — Monthly Step Bonus Program (Jun–Aug) and MT Sampling Support (Jun–Jul).</p>
+      <div class="open-hint">Open topic <span>→</span></div>
+    </div>
+    <div class="card accent agenda-card" data-t="4" onclick="go(4)">
+      <div class="bignum">04</div>
+      <div class="badge">✓ Discussed</div>
+      <h3>Product Supply Planning</h3>
+      <p>Demand alignment &amp; supply continuity. Forecast, order cadence, and stock coverage against Q3 targets.</p>
+      <div class="open-hint">Open topic <span>→</span></div>
+    </div>
+  </div>
+
+  <div class="notes-box">
+    <label>📝 General Meeting Notes</label>
+    <textarea class="meet-note" data-k="note-general" placeholder="Record any additional discussion, agreements, or follow-ups beyond the 4 topics…"></textarea>
+    <div class="hint">Notes are saved automatically on this device and included when you export to share.</div>
+  </div>
+</div>
+
+<!-- ===================== PANEL 1 · NPD ===================== -->
+<div class="panel" id="p1">
+  <div class="ghost">01</div>
+  <div class="panel-tools">
+    <button class="btn btn-back" onclick="go(0)">← Back to Agenda</button>
+    <button class="btn btn-discuss" data-t="1" onclick="toggleDiscuss(1)">✓ Mark as Discussed</button>
+  </div>
+  <div class="kicker">Topic 01 · NPD Status</div>
+  <h1>Deedo — <em>Tropical Mix Fruit</em></h1>
+  <div class="sub">OEM Partner: Foodstar · Target market: Malaysia · Prepared by CTP Global Trading</div>
+
+  <div class="grid g4">
+    <div class="card kpi"><div class="v">26 Jan</div><div class="l">Start</div></div>
+    <div class="card kpi"><div class="v">24–26 Jul</div><div class="l">Production</div></div>
+    <div class="card kpi"><div class="v red">29–31 Jul</div><div class="l">Ready to Load</div></div>
+    <div class="card kpi"><div class="v">53 d</div><div class="l">To Loading</div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">Project Timeline — 5 Phases</div>
+    <div class="timeline">
+      <div class="tl-track">
+        <div class="tl-today" style="left:67%"></div>
+        <div class="tl-seg s-done" style="flex:1.1">P1<small>Go to market · 26 Jan–20 Feb</small></div>
+        <div class="tl-seg s-delay" style="flex:2.4">P2 · Development<small>16 Feb–12 May · delayed</small></div>
+        <div class="tl-stack" style="flex:2.2;position:relative">
+          <div class="tag-par">P3 ∥ P4 IN PARALLEL</div>
+          <div class="tl-seg s-pend">P3 · KKM</div>
+          <div class="tl-seg s-pend">P4 · Components</div>
+          <small style="position:absolute;top:54px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11.5px;font-weight:600;color:var(--ink-faint)">KKM 13 May–30 Jun · Components 13 May–2 Jul</small>
+        </div>
+        <div class="tl-seg s-pend dim" style="flex:1">P5<small>Production · 24–26 Jul</small></div>
+        <div class="tl-seg s-pend dim" style="flex:1">🚚<small>Load · 29–31 Jul</small></div>
+      </div>
+      <div class="tl-legend">
+        <span><i style="background:#1f9d5f"></i>Completed</span>
+        <span><i style="background:#d6404f"></i>Delayed</span>
+        <span><i style="background:#5d87cc"></i>Pending</span>
+        <span style="margin-left:auto;color:var(--navy-deep);font-weight:800">Elapsed 133d · 53d to loading</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">Active Delays Impacting Timeline</div>
+    <div class="grid g2">
+      <div class="card accent"><h3><span class="bigfig" style="font-size:28px">+36d</span> &nbsp;Formula development (2.1)</h3><p>Original due 2 Apr → revised 8 May. Multiple revision rounds required. <strong style="color:var(--red)">The #1 bottleneck</strong> — all downstream phases depend on formula lock.</p></div>
+      <div class="card accent"><h3><span class="bigfig" style="font-size:28px">+50d</span> &nbsp;Packaging design (2.2)</h3><p>Original due 17 Mar → revised 6 May. Restarted in April with longer development time. Critical for the 45-day print lead — any slip cascades directly.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">Detailed Status</div>
+    <div class="card">
+      <table>
+        <tr><th>Task</th><th>Original</th><th>Revised</th><th>Status</th><th>Variance</th></tr>
+        <tr><td>2.1 Formula development</td><td>02 Apr</td><td>08 May</td><td><span class="pill delay">Delayed</span></td><td>+36d</td></tr>
+        <tr><td>2.2 Packaging design</td><td>17 Mar</td><td>06 May</td><td><span class="pill delay">Delayed</span></td><td>+50d</td></tr>
+        <tr><td>2.3 Ingredients &amp; nutrition</td><td>08 Apr</td><td>30 Apr</td><td><span class="pill track">On track</span></td><td>+22d</td></tr>
+        <tr><td>2.4 Halal application</td><td>20 Apr</td><td>20 Apr</td><td><span class="pill done">Submitted</span></td><td>—</td></tr>
+        <tr><td>2.5 All dev finalized</td><td>23 Apr</td><td>12 May</td><td><span class="pill pend">Pending</span></td><td>+19d</td></tr>
+        <tr><td>Phase 3 · KKM registration <em style="color:var(--navy);font-style:normal;font-weight:600">(parallel with Phase 4)</em></td><td>—</td><td>13 May – 30 Jun</td><td><span class="pill pend">Pending</span></td><td>—</td></tr>
+        <tr><td>Phase 4 · Components (50d lead)</td><td>—</td><td>13 May – 02 Jul</td><td><span class="pill pend">Pending</span></td><td>—</td></tr>
+        <tr><td>Phase 5 · Production</td><td>—</td><td>24 – 26 Jul</td><td><span class="pill pend">Pending</span></td><td>—</td></tr>
+        <tr><td><strong>Ready to be loaded</strong></td><td>—</td><td><strong>29 – 31 Jul 2026</strong></td><td><span class="pill pend">Target</span></td><td>—</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">Critical Path &amp; Risks</div>
+    <div class="grid g3">
+      <div class="card"><h3>Component ordering</h3><p>Zero buffer on 50-day lead times. Suppliers pre-alerted and ready to process orders immediately.</p></div>
+      <div class="card"><h3>Halal &amp; KKM</h3><p>Halal application submitted — confirming approval status so it does not block Phase 2 gate. KKM registration runs in parallel with components, finishing by 30 Jun.</p></div>
+      <div class="card"><h3>Sugar tax (Malaysia)</h3><p>Final formula must confirm sugar content vs. excise threshold (5g/100ml for general beverages).</p></div>
+    </div>
+  </div>
+
+  <div class="disc"><b>Discussion with Moittry</b><p>Confirm launch readiness on Moittry side against loading window 29–31 Jul: listing preparation, launch volume commitment for first order, and any local registration support needed.</p></div>
+
+  <div class="notes-box">
+    <label>📝 Notes — NPD Timeline</label>
+    <textarea class="meet-note" data-k="note-t1" placeholder="Record what was discussed or agreed for this topic…"></textarea>
+  </div>
+</div>
+
+<!-- ===================== PANEL 2 · MARKETING ===================== -->
+<div class="panel" id="p2">
+  <div class="ghost">02</div>
+  <div class="panel-tools">
+    <button class="btn btn-back" onclick="go(0)">← Back to Agenda</button>
+    <button class="btn btn-discuss" data-t="2" onclick="toggleDiscuss(2)">✓ Mark as Discussed</button>
+  </div>
+  <div class="kicker">Topic 02 · Online Marketing</div>
+  <h1>Direction Briefing &amp; <em>Agency Scheduling</em></h1>
+  <div class="sub">Framework for discussion — align direction with Moittry before briefing the marketing agency</div>
+
+  <div class="grid g2">
+    <div class="card"><h3><span class="n">A</span>Objectives — What Online Marketing Delivers</h3><ul>
+      <li><strong>Branding:</strong> build Deedo's brand identity &amp; consumer trust in Malaysia through a consistent online presence</li>
+      <li><strong>Awareness → Sales:</strong> turn online visibility into store traffic, trial, and repeat purchase — directly supporting sell-out and Q3 volume targets</li>
+      <li><strong>Launch engine:</strong> ready-made amplification every time we launch a new product (e.g. Tropical Mix Fruit) or expand into new sales channels</li>
+    </ul></div>
+    <div class="card"><h3><span class="n">B</span>Channels &amp; Content</h3><ul>
+      <li>Priority platform for MY market: <strong>TikTok</strong> — confirm Moittry's view</li>
+      <li>Content direction: taste appeal, halal-certified, family refreshment — agree key messages</li>
+      <li>Local KOL / influencer usage — agency to propose tiers &amp; cost</li>
+    </ul></div>
+    <div class="card"><h3><span class="n">C</span>Agency &amp; Scheduling</h3><ul>
+      <li><strong>Joint meeting at Moittry:</strong> we'd like the agency to visit you so we meet together — please share <strong>3 available slots starting next week</strong></li>
+      <li>Campaign phasing: teaser → launch burst (align with Jul–Aug shipment) → sustain</li>
+      <li>Who joins the agency meeting from Moittry side?</li>
+    </ul></div>
+    <div class="card"><h3><span class="n">D</span>Budget &amp; KPIs</h3><ul>
+      <li><strong>Online marketing budget is fully covered by CTP / Foodstar</strong> — Deedo is our brand, no budget burden on Moittry</li>
+      <li>KPIs: reach, engagement, follower growth, sampling-event traffic, sell-out lift</li>
+      <li>Monthly performance review cadence with agency reports</li>
+    </ul></div>
+  </div>
+
+  <div class="disc"><b>Decisions needed today</b><p>1) Agree campaign objective &amp; priority channels &nbsp;·&nbsp; 2) Get 3 available slots from next week for the joint agency meeting at Moittry &nbsp;·&nbsp; 3) Name Moittry's marketing contact &amp; attendees.</p></div>
+
+  <div class="notes-box">
+    <label>📝 Notes — Online Marketing</label>
+    <textarea class="meet-note" data-k="note-t2" placeholder="Record what was discussed or agreed for this topic…"></textarea>
+  </div>
+</div>
+
+<!-- ===================== PANEL 3 · SUPPORT ===================== -->
+<div class="panel" id="p3">
+  <div class="ghost">03</div>
+  <div class="panel-tools">
+    <button class="btn btn-back" onclick="go(0)">← Back to Agenda</button>
+    <button class="btn btn-discuss" data-t="3" onclick="toggleDiscuss(3)">✓ Mark as Discussed</button>
+  </div>
+  <div class="kicker">Topic 03 · Moittry Support Plan</div>
+  <h1>Q3 Activation &amp; <em>Support Roadmap</em></h1>
+  <div class="sub">Two trade support programs — Monthly Step Bonus (Jun–Aug) and MT Sampling Support (Jun–Jul). Paid as credit note / rebate.</div>
+
+  <div class="sec" style="margin-top:0">
+    <div class="sec-label">Program 1 · Monthly Step Bonus — June–August 2026</div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Step bonus — higher volume, higher rate</h3>
+        <div class="tiers">
+          <div class="tier"><div class="bar b1"><div class="rate">1.00%</div><div class="on">ON 10,000</div></div><div class="cap">Tier 1</div><div class="vol">10,000–10,999 CTN</div></div>
+          <div class="tier"><div class="bar b2"><div class="rate">1.75%</div><div class="on">ON 11,000</div></div><div class="cap">Tier 2</div><div class="vol">11,000–11,999 CTN</div></div>
+          <div class="tier"><div class="bar b3"><div class="star">TOP TIER</div><div class="rate">3.00%</div><div class="on">ON 12,000</div></div><div class="cap">Tier 3</div><div class="vol">12,000+ CTN</div></div>
+        </div>
+        <p class="note">Each month assessed independently on the achieved tier threshold.</p>
+        <p style="margin-top:14px;font-size:13.5px;font-weight:700;color:var(--red);background:var(--red-soft);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:8px"><span style="font-size:16px">⚠</span> Excludes <strong style="color:var(--red-deep)">Deedo Orange 1L Valued Pack</strong> — this SKU does not count toward Program 1 volumes.</p>
+      </div>
+      <div>
+        <div class="card accent" style="margin-bottom:22px"><h3>Cumulative on-top bonus</h3><p><span class="bigfig">+1.25%</span><br>Reach <strong>36,000 CTN</strong> across June–August and earn an additional 1.25% on the full 36,000 CTN — on top of monthly bonuses.</p></div>
+        <div class="card"><h3>Best case — 12,000 CTN/mo</h3>
+          <table>
+            <tr><td>June · 3.00% on 12,000</td><td style="text-align:right"><strong>360</strong></td></tr>
+            <tr><td>July · 3.00% on 12,000</td><td style="text-align:right"><strong>360</strong></td></tr>
+            <tr><td>August · 3.00% on 12,000</td><td style="text-align:right"><strong>360</strong></td></tr>
+            <tr><td>On-top · 1.25% on 36,000</td><td style="text-align:right"><strong>450</strong></td></tr>
+            <tr><td><strong>Total support value</strong></td><td style="text-align:right"><strong style="color:var(--red)">1,530 CTN-equiv</strong></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">Program 2 · MT Sampling Support — June–July 2026</div>
+    <div class="grid g2">
+      <div class="card accent"><h3>Offer</h3><p><span class="bigfig">$1,000</span> / qualifying month<br>For MT sampling activation. June &amp; July 2026, each month assessed independently. Qualify with monthly purchases <strong>≥ 11,000 CTN</strong>. Max support USD 2,000.</p><p style="margin-top:14px;font-size:13.5px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:8px"><span style="font-size:16px">✓</span> <strong style="color:var(--green)">All product items included</strong> — every Deedo SKU counts toward Program 2 qualifying volume.</p></div>
+      <div class="card"><h3>Sampling data guideline (to release support)</h3>
+        <div class="chips">
+          <div class="chip-item"><b>01</b><div>Outlet &amp; location<span>MT store, branch, area</span></div></div>
+          <div class="chip-item"><b>02</b><div>Date &amp; time<span>Day and time slot</span></div></div>
+          <div class="chip-item"><b>03</b><div>SKUs sampled<span>Products offered</span></div></div>
+          <div class="chip-item"><b>04</b><div>Samples given<span>Consumers reached</span></div></div>
+          <div class="chip-item"><b>05</b><div>Consumer feedback<span>Likes, objections</span></div></div>
+          <div class="chip-item"><b>06</b><div>Conversion<span>Tasted → purchased</span></div></div>
+          <div class="chip-item"><b>07</b><div>Activity photos<span>Booth, crowd, display</span></div></div>
+          <div class="chip-item"><b>08</b><div>Promoter<span>Staff running session</span></div></div>
+        </div>
+        <p class="note">Data fields may be refined by mutual agreement before start.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">Key Terms (Both Programs)</div>
+    <div class="card"><ul>
+      <li>Measured in cartons (CTN) of agreed SKUs; volumes require confirmed orders and completed shipments within the period.</li>
+      <li>Paid as credit note / rebate after month-end reconciliation; on-top bonus settled at program end.</li>
+      <li>CTP Global Trading reserves the right to final verification of qualifying volumes and sampling activity.</li>
+    </ul></div>
+  </div>
+
+  <div class="disc"><b>Discussion with Moittry</b><p>Confirm acceptance of both programs &nbsp;·&nbsp; agree the SKU list &nbsp;·&nbsp; align June order plan to reach the first tier &nbsp;·&nbsp; finalize sampling data fields before kickoff.</p></div>
+
+  <div class="notes-box">
+    <label>📝 Notes — Support Plan Q3</label>
+    <textarea class="meet-note" data-k="note-t3" placeholder="Record what was discussed or agreed for this topic…"></textarea>
+  </div>
+</div>
+
+<!-- ===================== PANEL 4 · SUPPLY ===================== -->
+<div class="panel" id="p4">
+  <div class="ghost">04</div>
+  <div class="panel-tools">
+    <button class="btn btn-back" onclick="go(0)">← Back to Agenda</button>
+    <button class="btn btn-discuss" data-t="4" onclick="toggleDiscuss(4)">✓ Mark as Discussed</button>
+  </div>
+  <div class="kicker">Topic 04 · Product Supply Planning</div>
+  <h1>Demand Alignment &amp; <em>Supply Continuity</em></h1>
+  <div class="sub">Framework for discussion — secure Q3 supply against bonus-program volumes and the new product launch</div>
+
+  <div class="grid g2">
+    <div class="card"><h3><span class="n">A</span>Demand Forecast</h3><ul>
+      <li>Confirm Moittry's monthly forecast by SKU for Jun–Aug (target 10,000–12,000+ CTN/mo per bonus tiers)</li>
+      <li><strong>Bonus program &amp; forecast work together:</strong> committed volumes let us assess and plan production further ahead — with much better accuracy</li>
+      <li>Split by channel: MT vs GT — sampling program will lift MT demand</li>
+      <li>Add Tropical Mix Fruit launch volume from the 29–31 Jul loading</li>
+    </ul></div>
+    <div class="card"><h3><span class="n">B</span>Order Cadence &amp; Lead Time</h3><ul>
+      <li>Confirm PO schedule: order placement dates to meet monthly tier deadlines</li>
+      <li>Review production + shipping lead time from factory to Malaysia port</li>
+      <li>Buffer for peak periods and promotion-driven spikes</li>
+    </ul></div>
+    <div class="card"><h3><span class="n">C</span>Stock &amp; Continuity</h3><ul>
+      <li>Current stock on hand &amp; weeks of cover at Moittry — share latest figures</li>
+      <li>Agree safety stock level and reorder point per SKU</li>
+      <li>FEFO discipline &amp; shelf-life status of inventory in market</li>
+    </ul></div>
+    <div class="card"><h3><span class="n">D</span>Risks to Flag</h3><ul>
+      <li>Q3 bonus volumes require uninterrupted supply — no stock-out months</li>
+      <li>Tropical Mix Fruit launch overlaps with peak Q3 ordering (production 24–26 Jul, loading 29–31 Jul)</li>
+      <li>Shipping schedule / vessel space around end of July</li>
+    </ul></div>
+    <div class="card accent" style="grid-column:1/-1"><h3><span class="n">E</span>New Initiative — 1.5L Product Size</h3><ul>
+      <li>CTP is now <strong>considering and actively working on a 1.5L pack size</strong> to support the Malaysian market</li>
+      <li>Goal: connect with Malaysian consumers — family / home-consumption occasions and stronger shelf presence vs. competitors</li>
+      <li>Today: hear Moittry's market view — which channels and price points would a 1.5L size win in?</li>
+    </ul></div>
+  </div>
+
+  <div class="disc"><b>Decisions needed today</b><p>1) Lock Jun–Aug forecast by SKU &nbsp;·&nbsp; 2) Confirm June PO date &amp; volume &nbsp;·&nbsp; 3) Agree safety stock &amp; reorder rules &nbsp;·&nbsp; 4) Align first order quantity for Tropical Mix Fruit &nbsp;·&nbsp; 5) Moittry's market feedback on the 1.5L size initiative.</p></div>
+
+  <div class="notes-box">
+    <label>📝 Notes — Supply Planning</label>
+    <textarea class="meet-note" data-k="note-t4" placeholder="Record what was discussed or agreed for this topic…"></textarea>
+  </div>
+</div>
+
+<div class="footer">
+  <div>CTP Global Trading × Moittry Infinity SDN BHD · Confidential</div>
+  <div>Meeting Board · June 8, 2026</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var KEY='moittry-board-jun8';
+var state={discussed:{},notes:{}};
+
+function load(){
+  try{var s=localStorage.getItem(KEY); if(s) state=JSON.parse(s);}catch(e){}
+  document.querySelectorAll('.meet-note').forEach(function(t){ if(state.notes[t.dataset.k]) t.value=state.notes[t.dataset.k]; });
+  [1,2,3,4].forEach(function(i){ paint(i); });
+  updateProgress();
+}
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
+
+function go(i){
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('active', +t.dataset.p===i); });
+  document.querySelectorAll('.panel').forEach(function(p,idx){ p.classList.toggle('active', idx===i); });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(function(t){ t.addEventListener('click',function(){ go(+t.dataset.p); }); });
+
+function toggleDiscuss(i){
+  state.discussed[i]=!state.discussed[i];
+  paint(i); updateProgress(); save();
+  toast(state.discussed[i] ? 'Topic 0'+i+' marked as discussed ✓' : 'Topic 0'+i+' unmarked');
+}
+function paint(i){
+  var on=!!state.discussed[i];
+  var btn=document.querySelector('.btn-discuss[data-t="'+i+'"]');
+  if(btn){ btn.classList.toggle('on',on); btn.textContent=on?'✓ Discussed — click to undo':'✓ Mark as Discussed'; }
+  var card=document.querySelector('.agenda-card[data-t="'+i+'"]');
+  if(card) card.classList.toggle('discussed',on);
+  var tab=document.querySelector('.tab[data-t="'+i+'"]');
+  if(tab) tab.classList.toggle('discussed',on);
+}
+function updateProgress(){
+  var n=[1,2,3,4].filter(function(i){return state.discussed[i];}).length;
+  document.getElementById('progTxt').textContent=n+' / 4';
+  document.getElementById('progBar').style.width=(n/4*100)+'%';
+}
+
+document.querySelectorAll('.meet-note').forEach(function(t){
+  t.addEventListener('input',function(){ state.notes[t.dataset.k]=t.value; save(); });
+});
+
+function toast(msg){
+  var el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  clearTimeout(el._t); el._t=setTimeout(function(){el.classList.remove('show');},2200);
+}
+
+/* Export a shareable copy: notes + discussed states baked in, read-only for customer */
+function exportShare(){
+  var doc=document.documentElement.cloneNode(true);
+  doc.querySelectorAll('.meet-note').forEach(function(t){
+    var v=state.notes[t.dataset.k]||'';
+    t.textContent=v;
+    t.setAttribute('readonly','readonly');
+    if(!v){ t.setAttribute('placeholder','— No additional notes recorded —'); }
+  });
+  var baked='<scr'+'ipt>var SHARED_STATE='+JSON.stringify(state)+';</scr'+'ipt>';
+  var tr=doc.querySelector('.toolrow');
+  if(tr){ tr.querySelectorAll('.btn').forEach(function(b){b.remove();});
+    var tag=document.createElement('div');
+    tag.style.cssText='font-size:13.5px;font-weight:700;color:#1f9d5f;background:#e2f5ea;padding:9px 18px;border-radius:12px';
+    tag.textContent='Shared meeting summary · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+    tr.appendChild(tag);
+  }
+  doc.querySelectorAll('.btn-discuss').forEach(function(b){ b.setAttribute('onclick',''); b.style.pointerEvents='none'; });
+  var html='<!DOCTYPE html>\n<html lang="en">'+doc.innerHTML.replace('</head>', baked+'</head>')+'</html>';
+  var blob=new Blob([html],{type:'text/html'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='Moittry_Meeting_Summary_June8_2026.html';
+  a.click();
+  toast('Shareable copy downloaded — send the file to Moittry');
+}
+
+if(typeof SHARED_STATE!=='undefined'){
+  state=SHARED_STATE;
+  save=function(){};
+}
+load();
+</script>
+</body>
+</html>
