@@ -181,8 +181,26 @@ td strong{color:var(--ink);font-weight:700}
 .footer{padding:24px 56px;display:flex;justify-content:space-between;font-size:13.5px;color:#9db4dd;font-weight:400;background:var(--navy-grad);border-top:4px solid var(--red)}
 .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy-deep);color:#fff;padding:14px 28px;border-radius:14px;font-size:14.5px;font-weight:600;opacity:0;transition:.3s;z-index:99;box-shadow:0 8px 24px rgba(22,49,94,.35)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ============ VIEW TOGGLE (Desktop / Mobile) ============ */
+.vtoggle{display:flex;border:1.5px solid var(--line);border-radius:30px;overflow:hidden;background:#fff}
+.vtoggle .vbtn{border:none;background:none;padding:10px 15px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:13.5px;color:var(--ink-soft);cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s}
+.vtoggle .vbtn.on{background:var(--navy-grad);color:#fff}
+.view-mobile .g2,.view-mobile .g3,.view-mobile .g4{grid-template-columns:1fr!important}
+.view-mobile .panel{max-width:480px;margin:0 auto}
+.view-mobile .header,.view-mobile .tabs,.view-mobile .panel,.view-mobile .toolrow,.view-mobile .footer{padding-left:20px!important;padding-right:20px!important}
+.view-mobile h1{font-size:30px}
+.view-mobile .ghost{font-size:90px;right:12px}
+.view-mobile .chips{grid-template-columns:1fr}
+.view-mobile .tl-seg small{display:none}
+.view-mobile .tabs{overflow-x:auto;flex-wrap:nowrap}
+.view-mobile .tab{flex:0 0 auto}
+.view-desktop .g2{grid-template-columns:1fr 1fr!important}
+.view-desktop .g3{grid-template-columns:repeat(3,1fr)!important}
+.view-desktop .g4{grid-template-columns:repeat(4,1fr)!important}
+.view-desktop .panel{min-width:1000px}
 @media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}.header,.tabs,.panel,.toolrow,.footer{padding-left:22px;padding-right:22px}h1{font-size:31px}.ghost{font-size:100px;right:14px}.chips{grid-template-columns:1fr}.tl-seg small{display:none}}
 @media print{
+  .panel{min-width:0!important}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   .tab,.toolrow,.btn,.panel-tools,.ghost,.toast{display:none!important}
   body{background:#fff!important}
@@ -205,7 +223,11 @@ td strong{color:var(--ink);font-weight:700}
 
 <div class="toolrow">
   <div class="progress">Discussed <span id="progTxt">0 / 4</span><div class="bar"><i id="progBar"></i></div></div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap">
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <div class="vtoggle" id="vtoggle">
+      <button class="vbtn" data-v="desktop" onclick="setView('desktop')">🖥 Desktop</button>
+      <button class="vbtn" data-v="mobile" onclick="setView('mobile')">📱 Mobile</button>
+    </div>
     <button class="btn btn-ghost" onclick="window.print()">Print / PDF</button>
     <button class="btn btn-share" onclick="exportShare()">⬇ Export to Share with Customer</button>
   </div>
@@ -602,6 +624,21 @@ if(typeof SHARED_STATE!=='undefined'){
   save=function(){};
 }
 load();
+
+/* ===== View toggle: Desktop / Mobile ===== */
+function setView(v){
+  var h=document.documentElement;
+  h.classList.remove('view-desktop','view-mobile');
+  h.classList.add('view-'+v);
+  document.querySelectorAll('.vbtn').forEach(function(b){ b.classList.toggle('on', b.dataset.v===v); });
+  try{localStorage.setItem('moittry-view',v);}catch(e){}
+}
+(function(){
+  var v=null;
+  try{v=localStorage.getItem('moittry-view');}catch(e){}
+  if(!v) v=(window.innerWidth<=820?'mobile':'desktop');
+  setView(v);
+})();
 </script>
 </body>
 </html>
